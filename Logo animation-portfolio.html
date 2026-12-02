@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logo Animation Showcase - Magixame Enterprise</title>
+    <!-- Linking the dedicated separate CSS stylesheet -->
+    <link rel="stylesheet" type="text/css" href="css/Logo animation-portfolio.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <a href="Portfolio.html" class="page-back-link">&larr; Back</a>
+        <h1 class="page-title">LOGO ANIMATION</h1>
+        <div></div>
+    </header>
+
+    <!-- Main Full-Screen Theater Stage -->
+    <main class="theater-stage">
+        
+        <!-- Big Video Frame with In-Frame Arrows -->
+        <div class="video-stage-wrapper">
+            <button class="nav-arrow prev-btn" onclick="changeVideo(-1)" aria-label="Previous Video">&#10094;</button>
+            
+            <video id="galleryVideo" controls playsinline autoplay muted>
+                <!-- Default first video source -->
+                <source id="videoSource" src="Assets/Videos/Portfolio/LogoAnim_Sample_01.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+
+            <button class="nav-arrow next-btn" onclick="changeVideo(1)" aria-label="Next Video">&#10095;</button>
+        </div>
+
+        <!-- Video Info & CTA Bar -->
+        <div class="video-meta-bar">
+            <div class="meta-text">
+                <span id="videoCounter" class="counter-badge">Video 1 of 2</span>
+                <h2 id="videoTitle">Dynamic 3D Logo Reveal</h2>
+                <p id="videoDesc">Sleek particle effects, lighting passes, and fluid motion graphics for brand intros.</p>
+            </div>
+            <a href="Contact Us.html" class="watch-btn">Inquire Similar Project</a>
+        </div>
+
+    </main>
+
+    <!-- Gallery Navigation Script -->
+    <script>
+        // Logo Animation Portfolio Data Array
+        const logoAnimationData = [
+            {
+                src: "Assets/Videos/Portfolio/Logo animation/Edutain_.mp4",
+                title: "Dynamic 3D Logo Reveal",
+                desc: "Sleek particle effects, lighting passes, and fluid motion graphics for brand intros."
+            },
+            {
+                src: "Assets/Videos/Portfolio/Logo animation/Kudu safaris.mp4",
+                title: "Minimalist Vector Brand Stinger",
+                desc: "Clean 2D vector shape layers and snappy."
+            },
+            {
+                src: "Assets/Videos/Portfolio/Logo animation/Edutain.mp4",
+                title: "Dynamic Logo Reveal",
+                desc: "Sleek lighting passes, and fluid motion graphics for brand intros."
+            },
+            {
+                src: "Assets/Videos/Portfolio/Logo animation/Evermage.mp4",
+                title: "Dynamic Logo Reveal",
+                desc: "Sleek lighting passes, and fluid motion graphics for brand intros."
+            },
+            {
+                src: "Assets/Videos/Portfolio/Logo animation/Teamwax.mp4",
+                title: "Dynamic Logo Reveal",
+                desc: "Sleek lighting passes, and fluid motion graphics for brand intros."
+            },                        
+            // Add more video objects here easily as your project grows!
+        ];
+
+        let currentIndex = 0;
+
+        function changeVideo(direction) {
+            currentIndex += direction;
+
+            if (currentIndex < 0) {
+                currentIndex = logoAnimationData.length - 1;
+            } else if (currentIndex >= logoAnimationData.length) {
+                currentIndex = 0;
+            }
+
+            const videoElement = document.getElementById("galleryVideo");
+            const sourceElement = document.getElementById("videoSource");
+            const titleElement = document.getElementById("videoTitle");
+            const descElement = document.getElementById("videoDesc");
+            const counterElement = document.getElementById("videoCounter");
+
+            sourceElement.src = logoAnimationData[currentIndex].src;
+            titleElement.textContent = logoAnimationData[currentIndex].title;
+            descElement.textContent = logoAnimationData[currentIndex].desc;
+            counterElement.textContent = `Video ${currentIndex + 1} of ${logoAnimationData.length}`;
+
+            videoElement.load();
+            videoElement.play();
+        }
+    </script>
+
+</body>
+</html>

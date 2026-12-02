@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brathe Episodes & Clips - Magixame Enterprise</title>
+    <!-- Reusing your clean cinematic theater stylesheet -->
+    <link rel="stylesheet" type="text/css" href="css/Brathe-vids.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <a href="Animations.html" class="page-back-link">&larr; Back</a>
+        <h1 class="page-title">BRATHE EPISODES</h1>
+        <div></div>
+    </header>
+
+    <!-- Main Full-Screen Theater Stage -->
+    <main class="theater-stage">
+        
+        <!-- Big Video Frame with In-Frame Arrows -->
+        <div class="video-stage-wrapper">
+            <button class="nav-arrow prev-btn" onclick="changeVideo(-1)" aria-label="Previous Video">&#10094;</button>
+            
+            <video id="galleryVideo" controls playsinline autoplay muted>
+                <!-- Default first video source for Brathe -->
+                <source id="videoSource" src="Assets/Videos/Portfolio/Brathe Drunk driving Shot-01.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+
+            <button class="nav-arrow next-btn" onclick="changeVideo(1)" aria-label="Next Video">&#10095;</button>
+        </div>
+
+        <!-- Video Info & CTA Bar -->
+        <div class="video-meta-bar">
+            <div class="meta-text">
+                <span id="videoCounter" class="counter-badge">Episode 1 of 2</span>
+                <h2 id="videoTitle">Brathe: Drunk Driving Sequence</h2>
+                <p id="videoDesc">Character animation, dialogue timing, and cinematic staging from the original YouTube animated series Brathe.</p>
+            </div>
+            <a href="Contact Us.html" class="watch-btn">Inquire Similar Project</a>
+        </div>
+
+    </main>
+
+    <!-- Gallery Navigation Script -->
+    <script>
+        // Brathe Series Episodes & Clips Data Array
+        const bratheVideosData = [
+            {
+                src: "Assets/Videos/Brathe/Chef wa mahindi pia ana taka ku bag baddie.mp4",
+                title: "Corn Berbeque",
+                desc: "Character animation, dialogue timing, and cinematic staging from the original YouTube animated series Brathe."
+            },
+            {
+                src: "Assets/Videos/Brathe/Kwani Tanzania wana ita aje bar talks 😂 enyewe kiswahili ni ngumu magixameanimation.mp4",
+                title: "Corn Berbeque",
+                desc: "Character animation, dialogue timing, and cinematic staging from the original YouTube animated series Brathe."
+            },
+                        {
+                src: "Assets/Videos/Brathe/Brathe - Vile makanga ata kujibu ni wewe utajiamulia .mp4",
+                title: "Beba Beba III",
+                desc: "Character animation, dialogue timing, and cinematic staging from the original YouTube animated series Brathe."
+            },
+            {
+                src: "Assets/Videos/Brathe/Drunk driving.mp4",
+                title: "Drunk driving",
+                desc: "Character animation, dialogue timing, and cinematic staging from the original YouTube animated series Brathe."
+            },            
+            // Add more Brathe episodes or clips here easily as your series continues!
+        ];
+
+        let currentIndex = 0;
+
+        function changeVideo(direction) {
+            currentIndex += direction;
+
+            if (currentIndex < 0) {
+                currentIndex = bratheVideosData.length - 1;
+            } else if (currentIndex >= bratheVideosData.length) {
+                currentIndex = 0;
+            }
+
+            const videoElement = document.getElementById("galleryVideo");
+            const sourceElement = document.getElementById("videoSource");
+            const titleElement = document.getElementById("videoTitle");
+            const descElement = document.getElementById("videoDesc");
+            const counterElement = document.getElementById("videoCounter");
+
+            sourceElement.src = bratheVideosData[currentIndex].src;
+            titleElement.textContent = bratheVideosData[currentIndex].title;
+            descElement.textContent = bratheVideosData[currentIndex].desc;
+            counterElement.textContent = `Episode ${currentIndex + 1} of ${bratheVideosData.length}`;
+
+            videoElement.load();
+            videoElement.play();
+        }
+    </script>
+
+</body>
+</html>

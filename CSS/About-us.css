@@ -1,0 +1,205 @@
+/* ==========================================================================
+   Warm & Calming Corporate Theme - About Us Page
+   ========================================================================== */
+
+/* --- Base & Typography --- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Century Gothic', Arial, sans-serif;
+    background-color: rgba(11, 13, 17, 0.95);
+    color: rgba(255, 255, 255, 0.08)
+    line-height: 1.7;
+}
+
+/* --- Navigation Header --- */
+.main-header {
+    background-color: rgba(11,13,17,0.95);
+    backdrop-filter: blur(10px);
+    padding: 15px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    width: 60px;
+    height: auto;
+    display: block;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 24px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: #6fa36f; /* Warm terracotta accent */
+}
+
+/* --- Layout & Sections --- */
+.about-container {
+    max-width: 1100px;
+    margin: 40px auto 80px auto;
+    padding: 0 20px;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.page-title h1 {
+    font-size: 36px;
+    color: #ffffff;
+    margin: 0 0 10px 0;
+    letter-spacing: 1px;
+}
+
+.title-underline {
+    width: 60px;
+    height: 4px;
+    background-color: #ffffff; /* Terracotta highlight bar */
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+/* Card Wrapper Layout */
+.about-card {
+   background: linear-gradient(145deg, #13171f, #0f1217)
+    border-radius: 16px;
+    padding: 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 8px 24px rgba(217, 119, 54, 0.06); /* Soft warm glow shadow */
+    border: 1px solid #f0e8df;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+/* Media (Images) Container */
+.card-media {
+    flex: 0 0 320px;
+}
+
+.card-media img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Text Container */
+.card-text {
+    flex: 1;
+}
+
+.card-text h2 {
+    font-size: 26px;
+    color: #ffffff;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.card-text p {
+    font-size: 15px;
+    color: #d0d7de;
+    margin-bottom: 16px;
+}
+
+.card-text p:last-child {
+    margin-bottom: 0;
+}
+
+.founder-lead {
+    font-size: 17px !important;
+    color: ##a0aab8 !important;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 850px) {
+    .about-card {
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    .card-media {
+        flex: none;
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    
+    .navbar ul {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+/* --- Footer Section --- */
+.site-footer {
+    background-color: #0b0d11; /* Slightly deeper warm neutral background */
+    border-top: 1px solid #e2d7cb;
+    padding: 40px 20px;
+    font-size: 14px;
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+}
+
+.footer-contacts {
+    margin: 0;
+    line-height: 1.8;
+}
+
+.footer-contacts a {
+    color: #8b949e;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.footer-contacts a:hover {
+    color: #2c3e50;
+}
+
+.footer-quote {
+    margin: 0;
+    color: #d0d7de;
+    font-style: italic;
+    max-width: 800px;
+}
+
+.footer-copyright {
+    margin: 0;
+    color: #7d8e9f;
+    font-size: 12px;
+}

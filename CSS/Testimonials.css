@@ -1,0 +1,288 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Century Gothic', Arial, sans-serif;
+    background: linear-gradient(135deg, #0b0d11 0%, #161a22 100%); /* Rich dark gradient */
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* --- Header & Navigation --- */
+.main-header {
+    background-color: rgba(11, 13, 17, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 15px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    width: 60px;
+    height: auto;
+    display: block;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 24px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #a0aab8;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+/* --- Main Layout --- */
+.testimonials-container {
+    max-width: 1100px;
+    margin: 40px auto 80px auto;
+    padding: 0 20px;
+}
+
+.page-header-section {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.page-header-section h1 {
+    font-size: 38px;
+    margin: 0 0 10px 0;
+    letter-spacing: 1px;
+}
+
+.page-header-section h3 {
+    font-size: 18px;
+    color: #a0aab8;
+    font-weight: 400;
+    margin: 0 0 20px 0;
+}
+
+.title-underline {
+    width: 50px;
+    height: 3px;
+    background-color: #ffffff;
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+/* --- Testimonials Cards Grid --- */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.testimonial-card {
+    background: linear-gradient(145deg, #13171f, #0f1217);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.client-logo img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.testimonial-text {
+    font-size: 15px;
+    color: #d0d7de;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.client-name {
+    font-size: 14px;
+    color: #8b949e;
+    margin: 0;
+}
+
+.client-name b {
+    color: #ffffff;
+}
+
+/* --- Google Reviews Link --- */
+.google-reviews-link-container {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.google-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.4);
+    padding-bottom: 3px;
+    transition: all 0.2s ease;
+}
+
+.google-link:hover {
+    color: #a0aab8;
+    border-bottom-color: #a0aab8;
+}
+
+/* --- Our Nature Section --- */
+.nature-section {
+    background: linear-gradient(145deg, #13171f, #0f1217);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 50px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    margin-bottom: 60px;
+}
+
+.nature-content {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.nature-text {
+    flex: 1;
+}
+
+.nature-text h2 {
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.nature-text h3 {
+    font-size: 16px;
+    color: #a0aab8;
+    font-weight: 400;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.nature-text p {
+    font-size: 15px;
+    color: #d0d7de;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.nature-image {
+    flex: 0 0 320px;
+}
+
+.nature-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    display: block;
+}
+
+/* --- Responsive Media Queries --- */
+@media (max-width: 900px) {
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+    .nature-content {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+    .nature-image {
+        max-width: 280px;
+        margin: 0 auto;
+    }
+    .navbar ul {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+/* --- Footer Section --- */
+.site-footer {
+    background-color: #0b0d11;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 40px 20px;
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+}
+
+.footer-contacts {
+    margin: 0;
+    line-height: 1.8;
+}
+
+.footer-contacts a {
+    color: #8b949e;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-contacts a:hover {
+    color: #ffffff;
+}
+
+.footer-quote {
+    margin: 0;
+    color: #a0aab8;
+    font-style: italic;
+    max-width: 800px;
+}
+
+.footer-brand {
+    margin: 0;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.footer-copyright {
+    margin: 0;
+    color: #6e7681;
+    font-size: 12px;
+}

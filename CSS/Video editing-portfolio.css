@@ -1,0 +1,188 @@
+/* ==========================================================
+   Full-Screen Cinematic Theater Layout - Logo Design Stylesheet
+   ========================================================== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Century Gothic', Arial, sans-serif;
+    background-color: #0b0d11; /* Immersive dark theater background */
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Top Navigation Bar */
+.top-nav {
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(11, 13, 17, 0.9);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.page-back-link {
+    color: #a0aab8;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.page-back-link:hover {
+    color: #ffffff;
+}
+
+.page-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+    margin: 0;
+}
+
+/* Full-Screen Theater Stage */
+.theater-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Big Image Frame - Clean 16:9 Proportional Box */
+.image-stage-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Guarantees a proper widescreen display box */
+    background-color: #000000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.image-stage-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Keeps your entire artwork visible without awkward cropping */
+    display: block;
+}
+
+/* Sleek In-Frame Frosted Glass Navigation Arrows */
+.nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    outline: none;
+}
+
+.nav-arrow:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+    border-color: #ffffff;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev-btn {
+    left: 20px;
+}
+
+.next-btn {
+    right: 20px;
+}
+
+/* Image Info Bar Below Screen */
+.image-meta-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    padding: 0 5px;
+}
+
+.meta-text h2 {
+    font-size: 22px;
+    margin: 0 0 5px 0;
+    color: #ffffff;
+}
+
+.meta-text p {
+    font-size: 14px;
+    color: #a0aab8;
+    margin: 0;
+}
+
+.counter-badge {
+    color: #8b949e;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.watch-btn {
+    background-color: #ffffff;
+    color: #0b0d11;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+}
+
+.watch-btn:hover {
+    background-color: #d0d7de;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+    .image-meta-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .watch-btn {
+        width: 100%;
+        text-align: center;
+    }
+    .nav-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+    .prev-btn { left: 12px; }
+    .next-btn { right: 12px; }
+}

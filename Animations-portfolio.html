@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animations Showcase - Magixame Enterprise</title>
+    <!-- Linking the dedicated separate CSS stylesheet -->
+    <link rel="stylesheet" type="text/css" href="css/Animations-portfolio.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <a href="Portfolio.html" class="page-back-link">&larr; Back</a>
+        <h1 class="page-title">ANIMATIONS PROJECTS</h1>
+        <div></div>
+    </header>
+
+    <!-- Main Full-Screen Theater Stage -->
+    <main class="theater-stage">
+        
+        <!-- Big Video Frame with In-Frame Arrows -->
+        <div class="video-stage-wrapper">
+            <button class="nav-arrow prev-btn" onclick="changeVideo(-1)" aria-label="Previous Video">&#10094;</button>
+            
+            <video id="galleryVideo" controls playsinline autoplay muted>
+                <source id="videoSource" src="Assets/Videos/Portfolio/Brathe Drunk driving Shot-01.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+
+            <button class="nav-arrow next-btn" onclick="changeVideo(1)" aria-label="Next Video">&#10095;</button>
+        </div>
+
+        <!-- Video Info & CTA Bar -->
+        <div class="video-meta-bar">
+            <div class="meta-text">
+                <span id="videoCounter" class="counter-badge">Video 1 of 2</span>
+                <h2 id="videoTitle">Brathe: Drunk Driving Sequence</h2>
+                <p id="videoDesc">Character animation and comedic timing breakdown from the Brathe animation series.</p>
+            </div>
+            <a href="Contact Us.html" class="watch-btn">Inquire Similar Project</a>
+        </div>
+
+    </main>
+
+    <!-- Gallery Navigation Script -->
+    <script>
+        const animationsData = [
+            {
+                src: "Assets/Videos/portfolio/Animations/Farmer Bob - Beyond Berries Final.mp4",
+                title: "Beyond Berries Animation",
+                desc: "An animation video I did for a client on Fiverr. I do not own the copyrights, this is for shocasing purposes only"
+            },
+            {
+                src: "Assets/Videos/Portfolio/Animations/CowP Final.mp4",
+                title: "Cow Rage",
+                desc: "Animation I did for a client for a low budget animation.  I do not own the copyrights, this is for shocasing purposes only"
+            },
+            {
+                src: "Assets/Videos/Portfolio/Animations/Rubberhose.mp4",
+                title: "Rubberhose",
+                desc: "A short animation video done in classic rubberhose style. I do not own the copyrights, this is for shocasing purposes only"
+            },
+            {
+                src: "Assets/Videos/Portfolio/Animations/Urn Sound.mp4",
+                title: "Urn",
+                desc: "A short animation video for an urn product. I do not own the copyrights, this is for shocasing purposes only"
+            },
+            {
+                src: "Assets/Videos/Portfolio/Animations/Ghibli.mp4",
+                title: "Ghibli Animatin",
+                desc: "A short animation video made in Ghibli style according to the client's request. I do not own the copyrights, this is for shocasing purposes only"
+            },
+            {
+                src: "Assets/Videos/Portfolio/Animations/Lady 12fps.mp4",
+                title: "Falling Lady",
+                desc: "A falling illusion video made according to the client's request. I do not own the copyrights, this is for shocasing purposes only"
+            },
+            {
+                src: "Assets/Videos/Portfolio/Animations/Bob's House Video.mp4",
+                title: "Cartoon style Animation",
+                desc: "A short animation video made in cartoon style according to the client's request. I do not own the copyrights, this is for shocasing purposes only"
+            },
+        {
+                src: "Assets/Videos/Portfolio/Animations/New year Evermage.mp4",
+                title: "Explainer video Animation",
+                desc: "An explainer video animation made for a client. I do not own the copyrights, this is for shocasing purposes only"
+            }
+        ];
+
+
+        let currentIndex = 0;
+
+        function changeVideo(direction) {
+            currentIndex += direction;
+
+            if (currentIndex < 0) {
+                currentIndex = animationsData.length - 1;
+            } else if (currentIndex >= animationsData.length) {
+                currentIndex = 0;
+            }
+
+            const videoElement = document.getElementById("galleryVideo");
+            const sourceElement = document.getElementById("videoSource");
+            const titleElement = document.getElementById("videoTitle");
+            const descElement = document.getElementById("videoDesc");
+            const counterElement = document.getElementById("videoCounter");
+
+            sourceElement.src = animationsData[currentIndex].src;
+            titleElement.textContent = animationsData[currentIndex].title;
+            descElement.textContent = animationsData[currentIndex].desc;
+            counterElement.textContent = `Video ${currentIndex + 1} of ${animationsData.length}`;
+
+            videoElement.load();
+            videoElement.play();
+        }
+    </script>
+
+</body>
+</html>

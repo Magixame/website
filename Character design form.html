@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Design & Service Booking - Magixame Enterprise</title>
+    <!-- Link to your Bright Corporate / Checkout CSS theme -->
+    <link rel="stylesheet" type="text/css" href="css/Checkout.css">
+</head>
+<body>
+
+    <main class="checkout-container">
+        <div class="checkout-card">
+            <header>
+                <h2>Book a Service</h2>
+                <p><b>Please fill in the necessary details below:</b></p>
+            </header>
+
+            <!-- Formspree Action endpoint (Replace xabcdefg with your form ID later) -->
+            <form action="https://formspree.io/f/xabcdefg" method="POST">
+                
+                <!-- Service Selection -->
+                <div class="form-group">
+                    <label for="service"><b>Select Service:</b></label><br>
+                    <select id="service" name="service" required>
+                        <option value="">-- Choose a service --</option>
+                        <option value="2D animation">2D Animation</option>
+                        <option value="3D animation">3D Animation</option>
+                        <option value="2D Character design">2D Character Design</option>
+                        <option value="background design">Background Design</option>
+                        <option value="3D character design">3D Character Design</option>
+                        <option value="2D rigging">2D Rigging</option>
+                        <option value="3D rigging">3D Rigging</option>
+                        <option value="3D modelling">3D Modelling</option>
+                        <option value="Storyboarding">Storyboarding</option>
+                        <option value="Illustration">Illustration</option>
+                        <option value="AI video">AI Video</option>
+                        <option value="video editing">Video Editing</option>
+                    </select>
+                </div>
+
+                <!-- Names -->
+                <div class="form-group">
+                    <label for="firstname"><b>First Name:</b></label>
+                    <input type="text" id="firstname" name="firstname" required placeholder="Enter first name">
+                </div>
+                <div class="form-group">
+                    <label for="lastname"><b>Last Name:</b></label>
+                    <input type="text" id="lastname" name="lastname" required placeholder="Enter last name">
+                </div>
+
+                <!-- Contact Info -->
+                <div class="form-group">
+                    <label for="phone"><b>Phone Number:</b></label>
+                    <input type="tel" id="phone" name="phone" placeholder="+254 700 000000" required>
+                </div>
+                <div class="form-group">
+                    <label for="email"><b>Email Address:</b></label>
+                    <input type="email" id="email" name="email" placeholder="xxxx@xxxx.com" required>
+                </div>
+
+                <!-- Client Type -->
+                <div class="form-group">
+                    <label><b>Client Type:</b></label><br>
+                    <input type="radio" id="individual" name="client_type" value="individual" required>
+                    <label for="individual">Individual</label>
+                    &nbsp;&nbsp;&nbsp;
+                    <input type="radio" id="company" name="client_type" value="company" required>
+                    <label for="company">Company</label>
+                </div>
+
+                <!-- Project Details -->
+                <div class="form-group">
+                    <label for="details"><b>Project Details:</b></label><br>
+                    <textarea id="details" name="details" rows="6" cols="50" placeholder="Describe your project here..." required></textarea>
+                </div>
+
+                <!-- Timeline -->
+                <div class="form-group">
+                    <label><b>Project Timeline:</b></label><br>
+                    <input type="radio" id="timeline1" name="timeline" value="7days-14days" required>
+                    <label for="timeline1">7 days - 14 days</label><br>
+                    <input type="radio" id="timeline2" name="timeline" value="14days-28days" required>
+                    <label for="timeline2">14 days - 28 days</label><br>
+                    <input type="radio" id="timeline3" name="timeline" value="28days-42days" required>
+                    <label for="timeline3">28 days - 42 days</label><br>
+                    <input type="radio" id="timeline4" name="timeline" value="More" required>
+                    <label for="timeline4">More (Specify below):</label><br>
+                    <input type="text" id="timeline_more" name="timeline_more" placeholder="Specify timeline if more...">
+                </div>
+
+                <!-- Estimated Budget -->
+                <div class="form-group">
+                    <label><b>Estimated Budget:</b></label><br>
+                    <input type="radio" id="budget0" name="budget" value="<500" required>
+                    <label for="budget0">&lt; $500</label><br>
+                    <input type="radio" id="budget1" name="budget" value="500 - 1000" required>
+                    <label for="budget1">$500 - $1000</label><br>
+                    <input type="radio" id="budget2" name="budget" value="1001 - 2000" required>
+                    <label for="budget2">$1001 - $2000</label><br>
+                    <input type="radio" id="budget3" name="budget" value="2001 - 3000" required>
+                    <label for="budget3">$2001 - $3000</label><br>
+                    <input type="radio" id="budget4" name="budget" value="3001 - 5000" required>
+                    <label for="budget4">$3001 - $5000</label><br>
+                    <input type="radio" id="budget5" name="budget" value="5001+" required>
+                    <label for="budget5">$5001+</label>
+                </div>
+
+                <!-- Buttons -->
+                <div class="btn-group">
+                    <input type="submit" value="Submit Booking" class="pay-btn">
+                    <input type="reset" value="Clear Form" class="reset-btn">
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+</body>
+</html>

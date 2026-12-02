@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Editing Showcase - Magixame Enterprise</title>
+    <!-- Linking the dedicated separate CSS stylesheet -->
+    <link rel="stylesheet" type="text/css" href="css/Animations-portfolio.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <a href="Portfolio.html" class="page-back-link">&larr; Back</a>
+        <h1 class="page-title">VIDEO EDITING PROJECTS</h1>
+        <div></div>
+    </header>
+
+    <!-- Main Full-Screen Theater Stage -->
+    <main class="theater-stage">
+        
+        <!-- Big Video Frame with In-Frame Arrows -->
+        <div class="video-stage-wrapper">
+            <button class="nav-arrow prev-btn" onclick="changeVideo(-1)" aria-label="Previous Video">&#10094;</button>
+            
+            <video id="galleryVideo" controls playsinline autoplay muted>
+                <!-- Default first video source -->
+                <source id="videoSource" src="Assets/Videos/Portfolio/VideoEdit_Sample_01.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+
+            <button class="nav-arrow next-btn" onclick="changeVideo(1)" aria-label="Next Video">&#10095;</button>
+        </div>
+
+        <!-- Video Info & CTA Bar -->
+        <div class="video-meta-bar">
+            <div class="meta-text">
+                <span id="videoCounter" class="counter-badge">Video 1 of 2</span>
+                <h2 id="videoTitle">Cinematic Commercial Reel</h2>
+                <p id="videoDesc">Dynamic cuts, color grading, and commercial pacing for brand promotions.</p>
+            </div>
+            <a href="Contact Us.html" class="watch-btn">Inquire Similar Project</a>
+        </div>
+
+    </main>
+
+    <!-- Gallery Navigation Script -->
+    <script>
+        // Video Editing Portfolio Data Array
+        const videoEditingData = [
+          {
+                src: "Assets/Videos/Portfolio/Video editing/Chtroom.mp4",
+                title: "Business Promo Video",
+                desc: "Dynamic cuts, color grading, and engaged pacing for entertaining content."
+            },
+          {
+                src: "Assets/Videos/Portfolio/Video editing/Willowgarden promo video.mp4",
+                title: "Business Promo Video",
+                desc: "Dynamic cuts, color grading, and engaged pacing for entertaining content."
+            },                        
+          {
+                src: "Assets/Videos/Portfolio/Video editing/THE WRAP TRIVIA EPISODE 1--- QUIZ THOUGHT AND LAUGHTER FEATURING IZOH AND ANTOH.mp4",
+                title: "THE WRAP TRIVIA - UMOJA RADIO",
+                desc: "Dynamic cuts, color grading, and engaged pacing for entertaining content."
+            },
+            {
+                src: "Assets/Videos/Portfolio/Video editing/Star Pepa - Omom Enkai Lyrics.mp4",
+                title: "Lyrics Video",
+                desc: "A visually engaging lyrics video with synchronized text animations and vibrant visuals for a Kenyan Maasai artist."
+            }
+            // Add more video objects here easily as your project grows!
+        ];
+
+        let currentIndex = 0;
+
+        function changeVideo(direction) {
+            currentIndex += direction;
+
+            if (currentIndex < 0) {
+                currentIndex = videoEditingData.length - 1;
+            } else if (currentIndex >= videoEditingData.length) {
+                currentIndex = 0;
+            }
+
+            const videoElement = document.getElementById("galleryVideo");
+            const sourceElement = document.getElementById("videoSource");
+            const titleElement = document.getElementById("videoTitle");
+            const descElement = document.getElementById("videoDesc");
+            const counterElement = document.getElementById("videoCounter");
+
+            sourceElement.src = videoEditingData[currentIndex].src;
+            titleElement.textContent = videoEditingData[currentIndex].title;
+            descElement.textContent = videoEditingData[currentIndex].desc;
+            counterElement.textContent = `Video ${currentIndex + 1} of ${videoEditingData.length}`;
+
+            videoElement.load();
+            videoElement.play();
+        }
+    </script>
+
+</body>
+</html>
