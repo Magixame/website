@@ -24,7 +24,7 @@
             <button class="nav-arrow prev-btn" onclick="changeImage(-1)" aria-label="Previous Image">&#10094;</button>
             
             <!-- Main Display Image -->
-            <img id="galleryImage" src="Assets/Images/Portfolio/Logo_Sample_01.jpg" alt="Logo Design Showcase">
+            <img id="galleryImage" src="Assets/Images/Portfolio/Flex Logo.jpg" alt="Logo Design Showcase">
 
             <button class="nav-arrow next-btn" onclick="changeImage(1)" aria-label="Next Image">&#10095;</button>
         </div>
@@ -36,7 +36,7 @@
                 <h2 id="imageTitle">Magixame Corporate Brand Identity</h2>
                 <p id="imageDesc">Custom vector mark, typography hierarchy, and minimalist corporate identity system.</p>
             </div>
-            <a href="Contact Us.html" class="watch-btn">Inquire Similar Project</a>
+            <a href="Contact us.html" class="watch-btn">Inquire Similar Project</a>
         </div>
 
     </main>
@@ -109,6 +109,8 @@
             descElement.textContent = logoDesignData[currentIndex].desc;
             counterElement.textContent = `Image ${currentIndex + 1} of ${logoDesignData.length}`;
         }
+        currentIndex = -1;
+  changeImage(1);
     </script>
 
 </body>
