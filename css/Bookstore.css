@@ -236,11 +236,29 @@ body {
 
 /* Responsive */
 @media (max-width: 650px) {
+    .main-header {
+        padding: 15px 20px;
+    }
+
+    .header-container {
+        gap: 15px;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+
     .book-card {
         flex-direction: column;
         align-items: center;
         text-align: center;
     }
+
     .btn-group {
         flex-direction: column;
     }
