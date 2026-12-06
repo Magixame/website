@@ -211,3 +211,18 @@ body {
     color: #6e7681;
     font-size: 12px;
 }
+/* --- Mobile Responsiveness --- */
+@media (max-width: 850px) {
+    .main-header {
+        padding: 15px 20px;
+    }
+
+    .header-container {
+        gap: 15px;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
