@@ -36,7 +36,7 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script>
-        const PDF_URL = "Assets/Books/Pawriting-Pals-1.pdf";
+        const PDF_URL = "Assets/Books/pawriting-pals-issue-1.pdf";
         pdfjsLib.GlobalWorkerOptions.workerSrc =
             "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
@@ -179,7 +179,7 @@
                 renderPage(1, 0);
             })
             .catch(() => {
-                statusMsg.textContent = "Unable to open PDF. Make sure Assets/Books/Pawriting-Pals-1.pdf is in your repository.";
+                statusMsg.textContent = "Unable to open PDF. Make sure Assets/Books/pawriting-pals-issue-1.pdf is in your repository.";
             });
     </script>
 </body>
