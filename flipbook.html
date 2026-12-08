@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pawriting Pals - Flipbook Reader</title>
+    <link rel="stylesheet" type="text/css" href="css/flipbook.css">
+    <link rel="icon" type="image/png" sizes="48x48" href="Assets/Images/Magixame Logo.png">
+</head>
+<body>
+
+    <header class="reader-header">
+        <a href="Bookstore.html" class="back-link">&larr; Bookstore</a>
+        <h1 class="book-title">Pawriting Pals — Issue 1</h1>
+        <button id="soundToggle" class="sound-btn" type="button">Flip Sound: ON</button>
+    </header>
+
+    <main class="stage-wrapper">
+        <div id="flipStage" class="flip-stage">
+            <div id="statusMsg" class="status-text">Loading Pawriting Pals...</div>
+            <canvas id="pageCanvas" style="display: none;"></canvas>
+        </div>
+
+        <div class="controls-bar">
+            <button id="prevBtn" class="kid-btn" type="button" disabled>&larr; Prev Page</button>
+            <span id="pageCounter" class="page-counter">Page -- of 44</span>
+            <button id="nextBtn" class="kid-btn" type="button" disabled>Next Page &rarr;</button>
+        </div>
+
+        <div class="jump-row">
+            <label for="pageInput">Go to page:</label>
+            <input id="pageInput" type="number" min="1" max="44" value="1">
+            <button id="goBtn" type="button">Go</button>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        const PDF_URL = "Assets/Books/Pawriting-Pals-1.pdf";
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+        let pdfDoc = null;
+        let currentPage = 1;
+        let isRendering = false;
+        let pendingPage = null;
+        let soundEnabled = true;
+
+        const canvas = document.getElementById("pageCanvas");
+        const ctx = canvas.getContext("2d");
+        const flipStage = document.getElementById("flipStage");
+        const statusMsg = document.getElementById("statusMsg");
+        const pageCounter = document.getElementById("pageCounter");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const pageInput = document.getElementById("pageInput");
+        const goBtn = document.getElementById("goBtn");
+        const soundToggle = document.getElementById("soundToggle");
+
+        function playFlipSound() {
+            if (!soundEnabled) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const audioCtx = new AudioCtx();
+                const bufferSize = audioCtx.sampleRate * 0.08;
+                const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+                }
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = buffer;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = "bandpass";
+                filter.frequency.value = 1100;
+
+                const gain = audioCtx.createGain();
+                gain.gain.value = 0.14;
+
+                noise.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+                noise.start();
+            } catch (_) {
+                // Ignore audio errors if blocked
+            }
+        }
+
+        async function renderPage(num, direction = 0) {
+            if (!pdfDoc) return;
+            if (isRendering) {
+                pendingPage = num;
+                return;
+            }
+            isRendering = true;
+
+            if (direction !== 0) {
+                flipStage.classList.add(direction > 0 ? "flip-next" : "flip-prev");
+            }
+
+            try {
+                const page = await pdfDoc.getPage(num);
+                const containerWidth = Math.min(flipStage.clientWidth - 24, 616);
+                const unscaledViewport = page.getViewport({ scale: 1 });
+                const scale = Math.max(0.5, containerWidth / unscaledViewport.width);
+                const viewport = page.getViewport({ scale });
+
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+                canvas.style.display = "block";
+                statusMsg.style.display = "none";
+
+                await page.render({ canvasContext: ctx, viewport }).promise;
+
+                currentPage = num;
+                pageCounter.textContent = `Page ${currentPage} of ${pdfDoc.numPages}`;
+                pageInput.max = pdfDoc.numPages;
+                pageInput.value = currentPage;
+
+                prevBtn.disabled = currentPage <= 1;
+                nextBtn.disabled = currentPage >= pdfDoc.numPages;
+            } catch (err) {
+                statusMsg.style.display = "block";
+                canvas.style.display = "none";
+                statusMsg.textContent = "Could not load page. Check that the PDF file is uploaded.";
+            } finally {
+                setTimeout(() => {
+                    flipStage.classList.remove("flip-next", "flip-prev");
+                }, 220);
+                isRendering = false;
+                if (pendingPage !== null) {
+                    const next = pendingPage;
+                    pendingPage = null;
+                    renderPage(next, 0);
+                }
+            }
+        }
+
+        function goToPage(num, direction = 0) {
+            if (!pdfDoc) return;
+            const target = Math.min(Math.max(1, num), pdfDoc.numPages);
+            if (target !== currentPage) {
+                playFlipSound();
+            }
+            renderPage(target, direction);
+        }
+
+        prevBtn.addEventListener("click", () => goToPage(currentPage - 1, -1));
+        nextBtn.addEventListener("click", () => goToPage(currentPage + 1, 1));
+        goBtn.addEventListener("click", () => goToPage(parseInt(pageInput.value, 10) || 1, 0));
+
+        soundToggle.addEventListener("click", () => {
+            soundEnabled = !soundEnabled;
+            soundToggle.textContent = soundEnabled ? "Flip Sound: ON" : "Flip Sound: OFF";
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight") goToPage(currentPage + 1, 1);
+            if (e.key === "ArrowLeft") goToPage(currentPage - 1, -1);
+        });
+
+        let touchStartX = 0;
+        flipStage.addEventListener("touchstart", (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        flipStage.addEventListener("touchend", (e) => {
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(diff) > 45) {
+                if (diff < 0) goToPage(currentPage + 1, 1);
+                else goToPage(currentPage - 1, -1);
+            }
+        }, { passive: true });
+
+        pdfjsLib.getDocument(PDF_URL).promise
+            .then((doc) => {
+                pdfDoc = doc;
+                renderPage(1, 0);
+            })
+            .catch(() => {
+                statusMsg.textContent = "Unable to open PDF. Make sure Assets/Books/Pawriting-Pals-1.pdf is in your repository.";
+            });
+    </script>
+</body>
+</html>
